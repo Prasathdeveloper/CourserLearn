@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeLearn Academy - Reserve and study programming language courses online. All courses ₹10 or less.">
+  <title>CodeLearn Academy | Programming Course Reservation & Online Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Animation -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Loading CodeLearn Academy...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="CourseLearn Academy Home">
+        <img src="images/logo.png" alt="CourseLearn Academy — Empowering Minds, Shaping Futures" class="logo-img">
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#catalog" class="nav-link">Courses</a></li>
+          <li><a href="#enrollment" class="nav-link">Enroll</a></li>
+          <li><a href="#reservation" class="nav-link">Reserve</a></li>
+          <li><a href="#study" class="nav-link">Study Portal</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon-light">☀️</span>
+          <span class="theme-icon-dark">🌙</span>
+        </button>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+      <div class="hero">
+        <div class="hero-bg-shapes" aria-hidden="true">
+          <span class="shape shape-1"></span>
+          <span class="shape shape-2"></span>
+          <span class="shape shape-3"></span>
+        </div>
+        <div class="container hero-inner">
+          <div class="hero-content animate-fade-in">
+            <span class="hero-badge">🎓 All programming courses ₹10 or less</span>
+            <h1 class="hero-title">Master Programming Languages at <span class="gradient-text">CodeLearn Academy</span></h1>
+            <p class="hero-subtitle">Enroll in Python, Java, C, C++, JavaScript, Rust, Go, Kotlin, Swift, SQL, Ruby, and 40+ more languages. Learn with syntax guides, sample programs, interview prep, and interactive study portals.</p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary btn-glow">Browse Courses</a>
+              <a href="#enrollment" class="btn btn-secondary">Enroll &amp; Pay</a>
+              <a href="#study" class="btn btn-outline">Start Learning</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-illustration">
+              <span class="float-icon float-1">{ }</span>
+              <span class="float-icon float-2">&lt;/&gt;</span>
+              <span class="float-icon float-3">🐍</span>
+              <span class="float-icon float-4">☕</span>
+              <span class="float-icon float-5">⚡</span>
+              <span class="float-icon float-6">🦀</span>
+              <div class="code-window">
+                <div class="code-window-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <pre class="code-window-body"><code><span class="code-kw">const</span> skills = [<span class="code-str">'Python'</span>, <span class="code-str">'Java'</span>, <span class="code-str">'Rust'</span>];
+skills.<span class="code-fn">forEach</span>(lang => <span class="code-fn">master</span>(lang));
+<span class="code-cmt">// CodeLearn Academy 🚀</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Courses -->
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Courses</h2>
+          <p class="section-subtitle">Popular programming languages handpicked for you</p>
+        </div>
+        <div id="featured-grid" class="course-grid featured-grid"></div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number" data-target="49">0</span>
+              <span class="stat-label">Programming Courses</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="0" id="stat-students">0</span>
+              <span class="stat-label">Total Reservations</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="4.7" data-decimal="true">0</span>
+              <span class="stat-label">Average Rating</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" data-target="10">0</span>
+              <span class="stat-label">Categories</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Students Say</h2>
+          <p class="section-subtitle">Real feedback from our learning community</p>
+        </div>
+        <div id="testimonials-grid" class="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Course Catalog -->
+    <section id="catalog" class="section catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Course Catalog</h2>
+          <p class="section-subtitle">Explore programming languages and technologies — Python, Java, C, Ruby, SQL &amp; more</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="search-box">
+            <input type="search" id="courseSearch" placeholder="Search by programming language..." aria-label="Search courses">
+          </div>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="">All Categories</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort courses">
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="fee-asc">Fee (Low to High)</option>
+            <option value="fee-desc">Fee (High to Low)</option>
+            <option value="rating-desc">Rating (Highest)</option>
+            <option value="duration-asc">Duration (Shortest)</option>
+            <option value="duration-desc">Duration (Longest)</option>
+          </select>
+        </div>
+        <p id="catalog-count" class="catalog-count"></p>
+        <div id="course-grid" class="course-grid"></div>
+      </div>
+    </section>
+
+    <!-- Enrollment & Payment -->
+    <section id="enrollment" class="section enrollment-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Secure UPI Payment</span>
+          <h2 class="section-title">Course Enrollment &amp; Payment</h2>
+          <p class="section-subtitle">Complete your enrollment by paying the course fee via UPI</p>
+        </div>
+        <div class="enrollment-banner">
+          <div class="enrollment-banner-icon">💳</div>
+          <p class="enrollment-message">
+            <strong>Students who wish to enroll in the course</strong> can pay the course fee using the QR code or the UPI ID:
+            <span class="upi-highlight" id="upiDisplay">prasathseenivasan1234-1@oksbi</span>
+          </p>
+        </div>
+        <div class="payment-layout">
+          <div class="payment-card payment-qr-card">
+            <h3>Scan QR Code</h3>
+            <div class="qr-wrapper">
+              <img src="images/payment-qr.png" alt="UPI QR Code — Scan to pay Prasath S" class="payment-qr-img">
+            </div>
+            <p class="payment-scan-text">Scan to pay with any UPI app</p>
+            <p class="payment-payee">Pay to: <strong>Prasath S</strong></p>
+          </div>
+          <div class="payment-card payment-details-card">
+            <h3>UPI Payment Details</h3>
+            <div class="upi-id-box">
+              <label>UPI ID</label>
+              <div class="upi-copy-row">
+                <code id="upiIdText">prasathseenivasan1234-1@oksbi</code>
+                <button type="button" id="copyUpiBtn" class="btn btn-primary btn-sm">Copy UPI ID</button>
+              </div>
+            </div>
+            <ul class="payment-steps">
+              <li><span class="step-num">1</span> Choose your course from the catalog</li>
+              <li><span class="step-num">2</span> Pay the course fee (₹10 or less) via QR or UPI ID</li>
+              <li><span class="step-num">3</span> Fill the reservation form with your details</li>
+              <li><span class="step-num">4</span> Access the Study Portal and start learning!</li>
+            </ul>
+            <a href="#reservation" class="btn btn-secondary btn-full">Continue to Reservation Form</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section id="reservation" class="section reservation-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Reserve Your Course</h2>
+          <p class="section-subtitle">After payment, fill in your details to complete enrollment</p>
+        </div>
+        <form id="reservationForm" class="reservation-form" novalidate>
+          <div class="form-group">
+            <label for="resName">Full Name *</label>
+            <input type="text" id="resName" name="name" required minlength="2" placeholder="Enter your full name">
+            <span class="error-msg" id="resNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="resEmail">Email Address * <span class="field-hint">(Gmail only)</span></label>
+            <input type="email" id="resEmail" name="email" required placeholder="prasathsenivsan1234@gmail.com" pattern="[a-zA-Z0-9._+\-]+@gmail\.com" title="Gmail address only, e.g. prasathsenivsan1234@gmail.com">
+            <span class="error-msg" id="resEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="resPhone">Phone Number *</label>
+            <input type="tel" id="resPhone" name="phone" required placeholder="10-digit mobile number">
+            <span class="error-msg" id="resPhoneError"></span>
+          </div>
+          <div class="form-group">
+            <label for="resCourse">Select Course *</label>
+            <select id="resCourse" name="course" required>
+              <option value="">Choose a course...</option>
+            </select>
+            <span class="error-msg" id="resCourseError"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Study Portal -->
+    <section id="study" class="section study-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Study Portal</h2>
+          <p class="section-subtitle">Learn programming with comprehensive study materials</p>
+        </div>
+        <div class="study-layout">
+          <aside class="study-sidebar">
+            <label for="studyCourseSelect">Select Course</label>
+            <select id="studyCourseSelect" aria-label="Select course to study"></select>
+            <div class="study-progress-wrap">
+              <label>Learning Progress</label>
+              <div class="progress-bar">
+                <div id="studyProgressBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <span id="studyProgressText" class="progress-text">0%</span>
+            </div>
+            <button id="downloadNotesBtn" class="btn btn-outline btn-full">Download Study Notes</button>
+          </aside>
+          <div class="study-main">
+            <div class="study-tabs" role="tablist" aria-label="Study modules">
+              <button class="study-tab active" data-tab="introduction" role="tab" aria-selected="true">Introduction</button>
+              <button class="study-tab" data-tab="history" role="tab">History</button>
+              <button class="study-tab" data-tab="features" role="tab">Features</button>
+              <button class="study-tab" data-tab="syntax" role="tab">Syntax Examples</button>
+              <button class="study-tab" data-tab="samples" role="tab">Sample Programs</button>
+              <button class="study-tab" data-tab="interview" role="tab">Interview Q&amp;A</button>
+              <button class="study-tab" data-tab="roadmap" role="tab">Learning Roadmap</button>
+            </div>
+            <div id="studyContent" class="study-content" role="tabpanel"></div>
+            <div class="study-reviews">
+              <h3>Course Reviews</h3>
+              <div id="reviewsDisplay" class="reviews-list"></div>
+              <form id="reviewForm" class="review-form">
+                <div class="form-group">
+                  <label for="reviewName">Your Name</label>
+                  <input type="text" id="reviewName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label>Rating</label>
+                  <div class="star-rating-input" id="starRatingInput">
+                    <button type="button" data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" data-rating="5" aria-label="5 stars">★</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="reviewText">Your Review</label>
+                  <textarea id="reviewText" rows="3" placeholder="Share your experience..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Review</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section dashboard-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Student Dashboard</h2>
+          <p class="section-subtitle">Track enrolled courses, progress, and achievements</p>
+        </div>
+        <div class="dashboard-stats">
+          <div class="dash-stat-card">
+            <span class="dash-stat-number" id="dashTotalReservations">0</span>
+            <span class="dash-stat-label">Total Reservations</span>
+          </div>
+          <div class="dash-stat-card">
+            <span class="dash-stat-number" id="dashWishlistCount">0</span>
+            <span class="dash-stat-label">Wishlist Items</span>
+          </div>
+          <div class="dash-stat-card">
+            <span class="dash-stat-number" id="dashCompletedCount">0</span>
+            <span class="dash-stat-label">Courses Completed</span>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dashboard-panel">
+            <h3>Enrolled Courses</h3>
+            <div id="reservedList" class="dashboard-list"></div>
+          </div>
+          <div class="dashboard-panel">
+            <h3>Recently Viewed</h3>
+            <div id="recentList" class="dashboard-list"></div>
+          </div>
+          <div class="dashboard-panel dashboard-panel-wide">
+            <h3>Learning Progress</h3>
+            <div id="progressList" class="progress-list"></div>
+          </div>
+          <div class="dashboard-panel dashboard-panel-wide">
+            <h3>Certificates</h3>
+            <div id="certificatesList" class="certificates-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Everything you need to know about CodeLearn Academy</p>
+        </div>
+        <div id="faqAccordion" class="faq-accordion"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-subtitle">Have questions? We'd love to hear from you</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <div>
+                <h4>Email</h4>
+                <p>support@codelearnacademy.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📞</span>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <div>
+                <h4>Address</h4>
+                <p>123 Tech Park, Bangalore, India 560001</p>
+              </div>
+            </div>
+          </div>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contactName">Name *</label>
+              <input type="text" id="contactName" required placeholder="Your name">
+              <span class="error-msg" id="contactNameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email * <span class="field-hint">(Gmail only)</span></label>
+              <input type="email" id="contactEmail" required placeholder="prasathsenivsan1234@gmail.com" pattern="[a-zA-Z0-9._+\-]+@gmail\.com" title="Gmail address only, e.g. prasathsenivsan1234@gmail.com">
+              <span class="error-msg" id="contactEmailError"></span>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message *</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Your message..."></textarea>
+              <span class="error-msg" id="contactMessageError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="CourseLearn Academy" class="logo-img logo-img-footer">
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#catalog">Courses</a>
+        <a href="#enrollment">Enroll</a>
+        <a href="#reservation">Reserve</a>
+        <a href="#study">Study</a>
+        <a href="#dashboard">Dashboard</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 CodeLearn Academy. All courses ₹10 or less.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Certificate Modal -->
+  <div id="certificateModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay"></div>
+    <div class="modal-content certificate-content">
+      <button class="modal-close" aria-label="Close certificate">&times;</button>
+      <div id="certificateTemplate" class="certificate-template"></div>
+      <button id="printCertificate" class="btn btn-primary">Print / Save Certificate</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-db.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
